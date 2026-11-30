@@ -50,13 +50,44 @@ pbcopy < ~/.ssh/id_ed25519.pub
 
 In [GitHub's SSH settings](https://github.com/settings/keys), add the copied public key as an authentication key. Give it a name that identifies this Mac.
 
-Add this block to `~/.ssh/config`, or merge it into an existing `Host github.com` block:
+Run this command to add the settings to `~/.ssh/config`. It creates the file if needed, adds a `Host github.com` block if one is missing, and adds any missing settings to an existing block. It leaves existing values in place, so review the file if the block already defines one of these settings.
 
-```sshconfig
-Host github.com
-  AddKeysToAgent yes
-  UseKeychain yes
-  IdentityFile ~/.ssh/id_ed25519
+```sh
+mkdir -p ~/.ssh
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+config = Path.home() / ".ssh" / "config"
+lines = config.read_text().splitlines() if config.exists() else []
+settings = ["  AddKeysToAgent yes", "  UseKeychain yes", "  IdentityFile ~/.ssh/id_ed25519"]
+
+start = next(
+    (i for i, line in enumerate(lines)
+     if re.match(r"^\s*Host\s+", line)
+     and "github.com" in line.split()[1:]),
+    None,
+)
+
+if start is None:
+    if lines and lines[-1].strip():
+        lines.append("")
+    lines.extend(["Host github.com", *settings])
+else:
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if re.match(r"^\s*(Host|Match)\s+", lines[i])),
+        len(lines),
+    )
+    present = {line.strip().split()[0].lower() for line in lines[start + 1:end] if line.strip()}
+    missing = [setting for setting in settings if setting.strip().split()[0].lower() not in present]
+    lines[start + 1:start + 1] = missing
+
+config.write_text("\n".join(lines) + "\n")
+config.chmod(0o600)
+Path.home().joinpath(".ssh").chmod(0o700)
+print(f"Updated {config}")
+PY
 ```
 
 Test access:
