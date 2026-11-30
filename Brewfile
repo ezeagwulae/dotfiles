@@ -11,6 +11,10 @@ brew "tree"
 brew "encoredev/tap/encore"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# OpenAI Codex CLI
+cask "codex"
+# Anthropic Claude Code CLI
+cask "claude-code"
 npm "@warren-bank/node-google-maps-places-import-tool"
 npm "bun"
 npm "contentful-cli"
