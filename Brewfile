@@ -4,7 +4,7 @@ brew "gh"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # Simplified and community-driven man pages
-brew "tldr"
+brew "tlrc"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # The static analysis-powered Go framework for building backend applications
