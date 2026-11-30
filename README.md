@@ -37,7 +37,7 @@ Git LFS is needed by the tracked Git configuration but is not currently listed i
 If this Mac already has GitHub SSH access, test it and continue to step 3. Otherwise, create a key for this Mac:
 
 ```sh
-ssh-keygen -t ed25519 -C "YOUR_GITHUB_EMAIL"
+ssh-keygen -t ed25519 -C "ezeagwulae@gmail.com"
 ```
 
 Replace the email placeholder. Use a passphrase and do not overwrite an existing key. The commands below assume the default filename, `~/.ssh/id_ed25519`.
