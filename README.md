@@ -8,7 +8,7 @@ My macOS shell, Git configuration, and software list, managed with [chezmoi](htt
 | --- | --- | --- |
 | `dot_zshrc` | `~/.zshrc` | Oh My Zsh configuration, the `robbyrussell` theme, the bundled `git` plugin, and Bun/PATH settings |
 | `dot_gitconfig` | `~/.gitconfig` | Git identity, Git LFS filters, and a global ignore-file path |
-| `Brewfile` | `~/Brewfile` | Homebrew packages, Docker Desktop, editor extensions, and npm packages |
+| `Brewfile` | `~/Brewfile` | Homebrew packages, Docker Desktop, and npm packages |
 
 Chezmoi copies configuration into the home directory. A one-time script installs Oh My Zsh before chezmoi applies `.zshrc`. Homebrew packages still install separately. There are currently no machine-specific templates. `.chezmoiignore` keeps this README out of the home directory.
 
@@ -134,7 +134,7 @@ chezmoi apply
 
 ### 5. Install the listed software
 
-Review `~/Brewfile` before running it. It includes editor extensions, including `anysphere.*` entries, but does not install an editor. Install the intended editor and its command-line launcher first. Check extension availability for that editor; remove or replace incompatible entries in the managed Brewfile before installation.
+Review `~/Brewfile` before running it. It installs the listed command-line packages, Docker Desktop, and npm packages.
 
 ```sh
 brew bundle install --file="$HOME/Brewfile"
