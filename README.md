@@ -10,7 +10,7 @@ My macOS shell, Git configuration, and software list, managed with [chezmoi](htt
 | `dot_gitconfig` | `~/.gitconfig` | Git identity, Git LFS filters, and a global ignore-file path |
 | `Brewfile` | `~/Brewfile` | Homebrew packages, Docker Desktop, editor extensions, and npm packages |
 
-Chezmoi copies configuration into the home directory. Installing packages is a separate step. There are currently no automatic installation scripts or machine-specific templates. `.chezmoiignore` keeps this README out of the home directory.
+Chezmoi copies configuration into the home directory. A one-time script installs Oh My Zsh before chezmoi applies `.zshrc`. Homebrew packages still install separately. There are currently no machine-specific templates. `.chezmoiignore` keeps this README out of the home directory.
 
 SSH keys, authentication sessions, project files, terminal profiles, and macOS system preferences are not included. Keep a separate backup for data and settings outside this repository.
 
@@ -98,7 +98,7 @@ ssh -T git@github.com
 
 On the first connection, compare the host fingerprint with [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) before accepting it. Success should greet `ezeagwulae`. The message that GitHub does not provide shell access is expected, as is exit code 1 for this test.
 
-### 3. Download the configuration and install Oh My Zsh
+### 3. Download and apply the configuration
 
 On a Mac that does not already manage this repository with chezmoi:
 
@@ -108,23 +108,17 @@ chezmoi init git@github.com:ezeagwulae/dotfiles.git
 
 This downloads the source without applying it. If chezmoi already manages another repository, back up its source and configuration before changing it.
 
-The tracked `.zshrc` expects Oh My Zsh at `~/.oh-my-zsh`. If that directory does not exist, install it:
-
-```sh
-git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
-```
-
-The configured theme and `git` plugin are included in Oh My Zsh. No third-party Zsh plugins are currently declared.
-
-### 4. Review portability details before applying
-
-Back up any existing `.zshrc`, `.gitconfig`, and `Brewfile` that you want to keep. Preview the proposed changes:
+Review the proposed changes before applying them:
 
 ```sh
 chezmoi diff
 ```
 
-Review these details in the current configuration:
+Chezmoi installs Oh My Zsh automatically before it applies `.zshrc`. The configured theme and `git` plugin are included in Oh My Zsh. No third-party Zsh plugins are currently declared.
+
+### 4. Review portability details before applying
+
+Back up any existing `.zshrc`, `.gitconfig`, and `Brewfile` that you want to keep. Review these details in the current configuration:
 
 - Git uses a Contentful email address and the name `Manny`. Change the identity before making commits from a personal machine.
 - The Bun completion line refers to `/Users/emmanuel.ezeagwula/.bun/_bun`. For another username, change both occurrences in that line to `$HOME/.bun/_bun`. The completion file itself is not tracked; the line loads it only if it exists.
